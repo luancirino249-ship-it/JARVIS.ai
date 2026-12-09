@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>J.A.R.V.I.S. AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050505;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;flex-direction:column;
+}
+header{
+ padding:22px;text-align:center;
+ border-bottom:1px solid #451010;
+ color:#ff3030;letter-spacing:5px;
+ font-size:23px;font-weight:bold;
+}
+main{
+ flex:1;display:flex;flex-direction:column;
+ align-items:center;padding:25px 18px;
+}
+.orb{
+ width:155px;height:155px;border-radius:50%;
+ margin:30px auto;
+ border:2px solid #ff2525;
+ box-shadow:0 0 20px #ff2525, inset 0 0 25px #8b0000;
+ background:radial-gradient(circle,#390909,#080808 70%);
+ animation:pulse 2s infinite;
+ display:flex;align-items:center;justify-content:center;
+ color:#ff4545;font-size:35px;font-weight:bold;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 40px #ff2525,inset 0 0 35px #a00000}
+}
+.status{color:#ff5555;font-size:12px;letter-spacing:3px}
+#chat{
+ width:100%;max-width:600px;flex:1;
+ min-height:180px;max-height:40vh;overflow:auto;
+ margin-top:25px;
+}
+.msg{
+ padding:13px 15px;margin:10px 0;
+ border-radius:12px;line-height:1.5;
+ background:#171717;border:1px solid #333;
+}
+.user{border-color:#8d2020;color:#fff}
+.jarvis{border-color:#4b1717;color:#ffbaba}
+.controls{
+ width:100%;max-width:600px;display:flex;
+ gap:8px;margin-top:18px;
+}
+input{
+ flex:1;min-width:0;background:#151515;
+ border:1px solid #772020;border-radius:10px;
+ padding:15px;color:white;font-size:16px;
+}
+button{
+ background:#a90000;color:white;border:0;
+ border-radius:10px;padding:13px 16px;
+ font-size:15px;font-weight:bold;
+}
+.gemini{
+ width:100%;max-width:600px;margin-top:12px;
+ background:#250909;border:1px solid #ff3030;
+ padding:16px;
+}
+footer{padding:18px;text-align:center;color:#666;font-size:11px}
+</style>
+</head>
+<body>
+<header>J.A.R.V.I.S.</header>
+<main>
+ <div class="orb">J</div>
+ <div class="status">● SISTEMA ONLINE</div>
+ <div id="chat">
+  <div class="msg jarvis">
+   <b>JARVIS:</b> Boa noite. Sistema inicializado.
+   Estou pronto para receber seus comandos.
+  </div>
+ </div>
+ <div class="controls">
+  <input id="message" placeholder="Digite seu comando..." />
+  <button onclick="send()">ENVIAR</button>
+ </div>
+ <button class="gemini" onclick="openGemini()">
+  CONVERSAR COM A INTELIGÊNCIA ARTIFICIAL
+ </button>
+</main>
+<footer>JARVIS AI • ASSISTENTE PESSOAL</footer>
+<script>
+function send(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ addMessage('Você',value,'user');
+ addMessage('JARVIS','Comando recebido. Para obter respostas inteligentes, toque em “Conversar com a Inteligência Artificial” e abra o Gemini.','jarvis');
+ input.value='';
+}
+function addMessage(name,text,cls){
+ const chat=document.getElementById('chat');
+ const div=document.createElement('div');
+ div.className='msg '+cls;
+ const bold=document.createElement('b');
+ bold.textContent=name+': ';
+ div.appendChild(bold);
+ div.appendChild(document.createTextNode(text));
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+function openGemini(){
+ window.open('https://gemini.google.com/app','_blank');
+}
+document.getElementById('message').addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+</script>
+</body>
+</html>
